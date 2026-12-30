@@ -6,10 +6,10 @@
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
-			"p_tablename": {
+			"TABLENAME": {
 				"type": "string"
 			},
-			"p_schemaname": {
+			"SCHEMANAME": {
 				"type": "string"
 			}
 		},
@@ -18,11 +18,11 @@
 		"schema": [],
 		"typeProperties": {
 			"schema": {
-				"value": "@dataset().p_schemaname",
+				"value": "@dataset().SCHEMANAME",
 				"type": "Expression"
 			},
 			"table": {
-				"value": "@dataset().p_tablename",
+				"value": "@dataset().TABLENAME",
 				"type": "Expression"
 			}
 		}

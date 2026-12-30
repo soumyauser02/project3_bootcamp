@@ -6,10 +6,10 @@
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
-			"p_foldername": {
+			"FOLDERNAME": {
 				"type": "string"
 			},
-			"p_tablename": {
+			"TABLENAME": {
 				"type": "string"
 			}
 		},
@@ -19,11 +19,11 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": {
-					"value": "@dataset().p_tablename",
+					"value": "@dataset().TABLENAME",
 					"type": "Expression"
 				},
 				"folderPath": {
-					"value": "@dataset().p_foldername",
+					"value": "@dataset().FOLDERNAME",
 					"type": "Expression"
 				},
 				"fileSystem": "project3"

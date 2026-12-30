@@ -71,8 +71,16 @@
 								},
 								"sink": {
 									"type": "AzureSqlSink",
-									"writeBehavior": "insert",
-									"sqlWriterUseTableLock": false
+									"writeBehavior": "upsert",
+									"upsertSettings": {
+										"useTempDB": false,
+										"keys": [
+											"id"
+										],
+										"interimSchemaName": ""
+									},
+									"sqlWriterUseTableLock": false,
+									"disableMetricsCollection": false
 								},
 								"enableStaging": false
 							},
@@ -81,11 +89,11 @@
 									"referenceName": "Json3",
 									"type": "DatasetReference",
 									"parameters": {
-										"p_foldername": {
+										"FOLDERNAME": {
 											"value": "@item().FOLDERNAME",
 											"type": "Expression"
 										},
-										"p_tablename": {
+										"TABLENAME": {
 											"value": "@concat(item().TABLENAME, '.json')",
 											"type": "Expression"
 										}
@@ -97,12 +105,12 @@
 									"referenceName": "AzureSqlTable7",
 									"type": "DatasetReference",
 									"parameters": {
-										"p_tablename": {
-											"value": "@item().p_tablename",
+										"TABLENAME": {
+											"value": "@item().TABLENAME",
 											"type": "Expression"
 										},
-										"p_schemaname": {
-											"value": "@item().p_schemaname",
+										"SCHEMANAME": {
+											"value": "@item().SCHEMANAME",
 											"type": "Expression"
 										}
 									}
