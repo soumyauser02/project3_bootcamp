@@ -457,8 +457,16 @@
 										},
 										"sink": {
 											"type": "AzureSqlSink",
-											"writeBehavior": "insert",
-											"sqlWriterUseTableLock": false
+											"writeBehavior": "upsert",
+											"upsertSettings": {
+												"useTempDB": false,
+												"keys": [
+													"id"
+												],
+												"interimSchemaName": ""
+											},
+											"sqlWriterUseTableLock": false,
+											"disableMetricsCollection": false
 										},
 										"enableStaging": false
 									},
@@ -467,11 +475,11 @@
 											"referenceName": "Json3",
 											"type": "DatasetReference",
 											"parameters": {
-												"p_foldername": {
+												"FOLDERNAME": {
 													"value": "@item().FOLDERNAME",
 													"type": "Expression"
 												},
-												"p_tablename": {
+												"TABLENAME": {
 													"value": "@concat(item().TABLENAME, '.json')",
 													"type": "Expression"
 												}
@@ -483,12 +491,12 @@
 											"referenceName": "AzureSqlTable7",
 											"type": "DatasetReference",
 											"parameters": {
-												"p_tablename": {
-													"value": "@item().p_tablename",
+												"TABLENAME": {
+													"value": "@item().TABLENAME",
 													"type": "Expression"
 												},
-												"p_schemaname": {
-													"value": "@item().p_schemaname",
+												"SCHEMANAME": {
+													"value": "@item().SCHEMANAME",
 													"type": "Expression"
 												}
 											}
@@ -1236,10 +1244,10 @@
 					"type": "LinkedServiceReference"
 				},
 				"parameters": {
-					"p_tablename": {
+					"TABLENAME": {
 						"type": "string"
 					},
-					"p_schemaname": {
+					"SCHEMANAME": {
 						"type": "string"
 					}
 				},
@@ -1248,11 +1256,11 @@
 				"schema": [],
 				"typeProperties": {
 					"schema": {
-						"value": "@dataset().p_schemaname",
+						"value": "@dataset().SCHEMANAME",
 						"type": "Expression"
 					},
 					"table": {
-						"value": "@dataset().p_tablename",
+						"value": "@dataset().TABLENAME",
 						"type": "Expression"
 					}
 				}
@@ -1508,10 +1516,10 @@
 					"type": "LinkedServiceReference"
 				},
 				"parameters": {
-					"p_foldername": {
+					"FOLDERNAME": {
 						"type": "string"
 					},
-					"p_tablename": {
+					"TABLENAME": {
 						"type": "string"
 					}
 				},
@@ -1521,11 +1529,11 @@
 					"location": {
 						"type": "AzureBlobFSLocation",
 						"fileName": {
-							"value": "@dataset().p_tablename",
+							"value": "@dataset().TABLENAME",
 							"type": "Expression"
 						},
 						"folderPath": {
-							"value": "@dataset().p_foldername",
+							"value": "@dataset().FOLDERNAME",
 							"type": "Expression"
 						},
 						"fileSystem": "project3"
