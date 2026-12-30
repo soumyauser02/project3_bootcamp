@@ -1,0 +1,39 @@
+{
+	"name": "DS_SQL_Metadata",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "sqldatabase_LS",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "ID",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TABLENAME",
+				"type": "varchar"
+			},
+			{
+				"name": "SCHEMANAME",
+				"type": "varchar"
+			},
+			{
+				"name": "FOLDERNAME",
+				"type": "varchar"
+			},
+			{
+				"name": "ISACTIVE",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "METADATA"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

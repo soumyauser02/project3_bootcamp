@@ -1,0 +1,35 @@
+{
+	"name": "Json2",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"P_FOLDERNAME": {
+				"type": "string"
+			},
+			"P_TABLENAME": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().P_TABLENAME",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().P_FOLDERNAME",
+					"type": "Expression"
+				},
+				"fileSystem": "project3"
+			}
+		},
+		"schema": {}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}
