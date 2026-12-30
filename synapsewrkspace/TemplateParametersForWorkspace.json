@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"workspaceName": {
+			"value": "synapsewrkspace"
+		},
+		"ADLSGEN2_LS_accountKey": {
+			"value": ""
+		},
+		"AzureDataLakeStorage1_accountKey": {
+			"value": ""
+		},
+		"sqldatabase_LS_password": {
+			"value": ""
+		},
+		"synapsewrkspace-WorkspaceDefaultSqlServer_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=tcp:synapsewrkspace.sql.azuresynapse.net,1433;Initial Catalog=@{linkedService().DBName}"
+		},
+		"ADLSGEN2_LS_properties_typeProperties_url": {
+			"value": "https://adlsgen2stgacc.dfs.core.windows.net/"
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"value": "https://adlsgen2stgacc.dfs.core.windows.net/"
+		},
+		"LS_REST_JSONPlaceholder_properties_typeProperties_url": {
+			"value": "https://jsonplaceholder.typicode.com/"
+		},
+		"RestService1_properties_typeProperties_url": {
+			"value": "https://dummyjson.com/"
+		},
+		"sqldatabase_LS_properties_typeProperties_server": {
+			"value": "srcdatabase.database.windows.net"
+		},
+		"sqldatabase_LS_properties_typeProperties_database": {
+			"value": "sourcce_database"
+		},
+		"sqldatabase_LS_properties_typeProperties_userName": {
+			"value": "sowmya@123@srcdatabase"
+		},
+		"synapsewrkspace-WorkspaceDefaultStorage_properties_typeProperties_url": {
+			"value": "https://adlsgen2stgacc.dfs.core.windows.net"
+		}
+	}
+}
