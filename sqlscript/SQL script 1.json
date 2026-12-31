@@ -1,0 +1,17 @@
+{
+	"name": "SQL script 1",
+	"properties": {
+		"content": {
+			"query": "SELECT TOP 10\n    VendorID,\n    tpep_pickup_datetime,\n    tpep_dropoff_datetime,\n    trip_distance\nFROM OPENROWSET(\n    BULK 'https://adlsgen2stgacc.dfs.core.windows.net/newsource/yellow_tripdata_2025-01.parquet',\n    FORMAT = 'PARQUET'\n) AS taxi;",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "master",
+				"poolName": "Built-in"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}
