@@ -5,9 +5,9 @@
 		"typeProperties": {
 			"sources": [
 				{
-					"linkedService": {
-						"referenceName": "AzureDataLakeStorage1",
-						"type": "LinkedServiceReference"
+					"dataset": {
+						"referenceName": "Parquet4",
+						"type": "DatasetReference"
 					},
 					"name": "source1"
 				}
@@ -17,8 +17,8 @@
 			"scriptLines": [
 				"source(output(",
 				"          VendorID as integer,",
-				"          tpep_pickup_datetime as timestamp,",
-				"          tpep_dropoff_datetime as timestamp,",
+				"          tpep_pickup_datetime as string,",
+				"          tpep_dropoff_datetime as string,",
 				"          passenger_count as long,",
 				"          trip_distance as double,",
 				"          RatecodeID as long,",
@@ -40,9 +40,7 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
-				"     format: 'parquet',",
-				"     fileSystem: 'newsource',",
-				"     fileName: 'yellow_tripdata_2025-01.parquet') ~> source1"
+				"     format: 'parquet') ~> source1"
 			]
 		}
 	}

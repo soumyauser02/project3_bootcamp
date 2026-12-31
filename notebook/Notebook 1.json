@@ -1,0 +1,81 @@
+{
+	"name": "Notebook 1",
+	"properties": {
+		"nbformat": 4,
+		"nbformat_minor": 2,
+		"bigDataPool": {
+			"referenceName": "sparkpoolproj3",
+			"type": "BigDataPoolReference"
+		},
+		"sessionProperties": {
+			"driverMemory": "28g",
+			"driverCores": 4,
+			"executorMemory": "28g",
+			"executorCores": 4,
+			"numExecutors": 2,
+			"conf": {
+				"spark.dynamicAllocation.enabled": "false",
+				"spark.dynamicAllocation.minExecutors": "2",
+				"spark.dynamicAllocation.maxExecutors": "2",
+				"spark.autotune.trackingId": "3a0d9019-9db8-4c6b-946e-8320be7ba663"
+			}
+		},
+		"metadata": {
+			"saveOutput": true,
+			"enableDebugMode": false,
+			"kernelspec": {
+				"name": "synapse_pyspark",
+				"display_name": "Synapse PySpark"
+			},
+			"language_info": {
+				"name": "python"
+			},
+			"a365ComputeOptions": {
+				"id": "/subscriptions/4a7e5a53-305d-4922-9c54-0976ba19b1ad/resourceGroups/pre_bootcamp_resproject/providers/Microsoft.Synapse/workspaces/synapsewrkspace/bigDataPools/sparkpoolproj3",
+				"name": "sparkpoolproj3",
+				"type": "Spark",
+				"endpoint": "https://synapsewrkspace.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/sparkpoolproj3",
+				"auth": {
+					"type": "AAD",
+					"authResource": "https://dev.azuresynapse.net"
+				},
+				"sparkVersion": "3.5",
+				"nodeCount": 10,
+				"cores": 4,
+				"memory": 28,
+				"automaticScaleJobs": false
+			},
+			"sessionKeepAliveTimeout": 30
+		},
+		"cells": [
+			{
+				"cell_type": "code",
+				"source": [
+					"df_test = spark.read.parquet(\n",
+					"    \"abfss://snappytest@adlsgen2stgacc.dfs.core.windows.net/yellow_tripdata_2025-01.snappy.parquet\"\n",
+					")"
+				],
+				"execution_count": 3
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"df_test = spark.read.parquet(\n",
+					"    \"abfss://snnapytest@adlsgen2stgacc.dfs.core.windows.net/yellow_tripdata_2025-01.snappy.parquet\"\n",
+					")"
+				],
+				"execution_count": 5
+			},
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
+					"display(df_test)"
+				],
+				"execution_count": 6
+			}
+		]
+	}
+}
