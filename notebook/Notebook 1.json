@@ -17,7 +17,7 @@
 				"spark.dynamicAllocation.enabled": "false",
 				"spark.dynamicAllocation.minExecutors": "2",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "3a0d9019-9db8-4c6b-946e-8320be7ba663"
+				"spark.autotune.trackingId": "91c77cf7-cd48-4055-9f0f-e0d02c416039"
 			}
 		},
 		"metadata": {
@@ -74,7 +74,14 @@
 				"source": [
 					"display(df_test)"
 				],
-				"execution_count": 6
+				"execution_count": 7
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"p"
+				],
+				"execution_count": null
 			}
 		]
 	}
